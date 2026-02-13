@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+body{
+  background:pink;
+  font-family:Arial,sans-serif;
+  text-align:center;
+  overflow:hidden;
+  padding-top:70px;
+}
+
+/* BIG TEXT */
+h1{color:#b30059;font-size:52px;}
+h2{color:#b30059;font-size:44px;}
+p{font-size:30px;color:#800040;line-height:1.4;}
+
+button{
+  padding:18px 36px;
+  font-size:26px;
+  border-radius:40px;
+  border:none;
+  cursor:pointer;
+  margin:20px;
+}
+
+#surprise,#yes{background:#ff4d88;color:#fff}
+#no{background:#ddd;position:absolute}
+
+.hidden{display:none}
+
+#yes{transition:transform 0.3s}
+
+.taunt{
+  font-size:24px;
+  color:#a00050;
+  font-style:italic;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1">
+  <h1>Hey You 😌💖</h1>
+  <p>
+    Are you Shahrah-e-Faisal?<br>
+    ’Cause I’m <b>stuck on you</b> 😏💘
+  </p>
+  <button id="surprise" onclick="goNext()">Click for a surprise 🎁</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="hidden">
+  <h2>Be honest 😌</h2>
+  <p>
+    Will you be my Valentine<br>
+    for the rest of my life? ❤️
+  </p>
+
+  <div class="taunt">
+    Go on… try clicking <b>NO</b> 😈  
+    (if you can)
+  </div>
+
+  <button id="yes" onclick="yesClick()">YES 💖</button>
+  <button id="no" onmouseover="runNo()">NO 🙈</button>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="hidden">
+  <h2>I KNEW YOU’D SAY YES 😌💖</h2>
+
+  <p style="font-style:italic">
+    “He knelt to the ground and said,<br>
+    marry me, Juliet” 💍❤️
+  </p>
+
+  <!-- YOUR POOKIE GIF -->
+  <img 
+    src="https://media.tenor.com/j3_g08ONpPcAAAAi/bear.gif"
+    width="300"
+    alt="Pookie bear dancing">
+</div>
+
+<!-- AUDIO -->
+<audio id="music">
+  <source src="lovestory.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let scale = 1;
+
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+const final = document.getElementById("final");
+const no = document.getElementById("no");
+const yes = document.getElementById("yes");
+const music = document.getElementById("music");
+
+function goNext(){
+  page1.classList.add("hidden");
+  page2.classList.remove("hidden");
+}
+
+function runNo(){
+  no.style.left = Math.random()*80 + "%";
+  no.style.top = Math.random()*80 + "%";
+  scale += 0.15;
+  yes.style.transform = "scale(" + scale + ")";
+}
+
+function yesClick(){
+  page2.classList.add("hidden");
+  final.classList.remove("hidden");
+  music.currentTime = 0;
+  music.play();
+}
+</script>
+
+</body>
+</html>
